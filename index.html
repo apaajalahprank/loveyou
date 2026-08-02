@@ -1,0 +1,84 @@
+!DOCTYPE html><!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d0d0d; color: #fff; font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+    #landing { text-align: center; }
+    #landing p { font-size: 1.1rem; margin-bottom: 15px; color: #ddd; }
+    #btn-read { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 8px 20px; border-radius: 20px; cursor: pointer; }
+    #paper { display: none; width: 90%; max-width: 450px; background: #f7f7f5; color: #222; border-radius: 4px; padding: 30px 25px 30px 45px; position: relative; font-family: 'Courier Prime', monospace; line-height: 1.6; }
+    .holes { position: absolute; left: 12px; top: 20px; bottom: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hole { width: 8px; height: 8px; background: #0d0d0d; border-radius: 50%; }
+    .cursor { display: inline-block; width: 2px; height: 1em; background: #222; animation: blink 0.7s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+</head>
+<body>
+
+  <div id="landing">
+    <p>dari dalam hati aku yang terdalam.</p>
+    <button id="btn-read">pencet sini sayang ↵</button>
+  </div>
+
+  <div id="paper">
+    <div class="holes">
+      <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    </div>
+    <span id="text"></span><span class="cursor"></span>
+  </div>
+
+  <script>
+    const letterText = `heii sayangku cintakuuuu 
+    
+    aloo sayangg, sebagai pembukaan aku mau bilang sayang makasi ya atas waktunya sayang makasi kamu uda selalu ada, selalu nemenin aku, ngertiin aku🫂💞
+    klo ada apa apa bilang ya sayang jangan pernah mikir kalo kamu itu sendiri disni ada aku sayang yang selalu seneng kalo ngedenger kamu cerita ngedenger kamu keluh kesah sayang, jangan pernah takut kalo aku itu bakal bosen sama semua kerandoman kamu tingkah lucu kamu atau ga cerita cerita kamu sayang.
+    justru aku seneng banget sayang, klo kamu lagi ga mood lagi ga ada energi buat bilang sesuatu buat cerita kamu bisa ceritain besok besok kok sayang aku bakal seneng banget klo kamu bilang atau cerita semua hal yg terjadi yg kamu lakuin sayang.
+    
+    jangan pernah bosen sama ketikan panjang aku, kata maaf aku, kata terima kasi aku sayang ya, karna itu termasuk cara aku ngehargain kasih sayang sama perlakuan baik kamu sayang.
+    sehat sehat bahagia trus ya sayang, karna kebahagiaan kamu salah satu kebahagiaan aku juga sayang🤍
+    love yu dari babang ganteng`;
+
+    const btn = document.getElementById('btn-read');
+    const landing = document.getElementById('landing');
+    const paper = document.getElementById('paper');
+    const textEl = document.getElementById('text');
+
+    let i = 0;
+
+    btn.addEventListener('click', function() {
+      landing.style.display = 'none';
+      paper.style.display = 'block';
+      typeNext();
+    });
+
+    function typeNext() {
+      if (i < letterText.length) {
+        textEl.textContent += letterText.charAt(i);
+        i++;
+        let delay = 50;
+        if (['.', ',', '\n'].includes(letterText.charAt(i - 1))) delay += 200;
+        setTimeout(typeNext, delay);
+      }
+    }
+  </script>
+</body>
+</html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
